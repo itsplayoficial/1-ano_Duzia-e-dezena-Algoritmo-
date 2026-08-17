@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Algoritmo da Festa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <img src="assets/play-rosy.png" alt="Play Rosy" class="hero-robot" />
+      <div>
+        <p class="eyebrow">Computação + Matemática • 1º ano</p>
+        <h1>O Algoritmo da Festa</h1>
+        <p class="subtitle">Números até 20 • Dezena • Dúzia • Algoritmos</p>
+      </div>
+      <div class="cake" aria-hidden="true">🎂</div>
+    </header>
+
+    <main>
+      <section id="startScreen" class="card start-card">
+        <div class="start-copy">
+          <span class="badge pink">Vamos começar!</span>
+          <h2>Qual é o nome da criança?</h2>
+          <p>A professora pode digitar o nome. O aplicativo guardará os acertos, erros e tentativas de cada questão neste navegador.</p>
+          <label for="studentName">Nome da criança</label>
+          <input id="studentName" maxlength="40" autocomplete="off" placeholder="Digite o nome" />
+          <div class="start-actions">
+            <button id="startBtn" class="btn primary">Iniciar quiz</button>
+            <button id="teacherBtn" class="btn secondary">Área da professora</button>
+          </div>
+        </div>
+        <img src="assets/play-green.png" alt="Playzinho" class="start-robot" />
+      </section>
+
+      <section id="quizScreen" class="hidden">
+        <div class="topbar card">
+          <div>
+            <span class="small-label">Criança</span>
+            <strong id="studentDisplay"></strong>
+          </div>
+          <div class="progress-wrap" aria-label="Progresso">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <div class="score-mini">
+            <span>✅ <b id="miniHits">0</b></span>
+            <span>🔁 <b id="miniErrors">0</b></span>
+          </div>
+        </div>
+
+        <section id="questionCard" class="card question-card" aria-live="polite"></section>
+
+        <div class="nav-row">
+          <button id="nextBtn" class="btn primary hidden">Próxima questão</button>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="hidden card result-card">
+        <div class="result-title">
+          <span class="badge green">Missão concluída!</span>
+          <h2 id="resultHeading">Parabéns!</h2>
+          <p id="resultSummary"></p>
+        </div>
+        <div id="resultGrid" class="result-grid"></div>
+        <div class="result-actions">
+          <button id="restartBtn" class="btn secondary">Novo aluno</button>
+          <button id="openTeacherBtn" class="btn primary">Ver relatório</button>
+        </div>
+      </section>
+
+      <section id="teacherScreen" class="hidden card teacher-card">
+        <div class="teacher-head">
+          <div>
+            <span class="badge purple">Área da professora</span>
+            <h2>Relatório de aprendizagem</h2>
+            <p>Os dados ficam salvos somente neste navegador/dispositivo.</p>
+          </div>
+          <img src="assets/play-amarelo.png" alt="Robô amarelo" class="teacher-robot" />
+        </div>
+
+        <div class="teacher-actions">
+          <button id="downloadCsvBtn" class="btn primary">Baixar relatório CSV</button>
+          <button id="clearDataBtn" class="btn danger">Apagar dados salvos</button>
+          <button id="closeTeacherBtn" class="btn secondary">Voltar</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criança</th>
+                <th>Concluído em</th>
+                <th>Questões certas</th>
+                <th>Erros/tentativas</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Lembre-se:</strong> algoritmo é uma sequência organizada de passos para realizar uma tarefa ou resolver um problema.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
